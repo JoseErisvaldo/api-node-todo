@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const { createClient } = require("@supabase/supabase-js");
 const ws = require("ws");
 require("dotenv").config();
@@ -16,6 +17,11 @@ const supabase = createClient(
 );
 
 const app = express();
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 app.use(express.json());
 
 app.get("/", (req, res) => {
